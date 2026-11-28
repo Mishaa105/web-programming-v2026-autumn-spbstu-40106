@@ -136,7 +136,12 @@ export function groupOrdersByTotal(orders) {
       groups[priceRange] = [];
     }
 
-    groups[priceRange].push(order);
+    groups[priceRange].push({
+      orderId: order.orderId,
+      items: order.items,
+      status: order.status,
+      total: order.getTotal(),
+    });
   }
 
   return groups;

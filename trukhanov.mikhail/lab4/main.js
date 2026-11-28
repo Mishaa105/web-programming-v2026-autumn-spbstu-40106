@@ -40,6 +40,7 @@ orderForm.addEventListener('submit', async (e) => {
 function createOrderCard(order) {
   const orderCard = document.createElement('div');
   orderCard.className = 'order-card';
+  orderCard.dataset.testid = 'entity-card';
 
   const title = document.createElement('h2');
   title.innerText = `Заказ №${order.orderId}`;
@@ -67,6 +68,7 @@ function createOrderCard(order) {
 
   const deleteOrderButton = document.createElement('button');
   deleteOrderButton.type = 'button';
+  deleteOrderButton.dataset.testid = 'delete-entity';
   deleteOrderButton.innerText = `Удалить заказ`;
   deleteOrderButton.className = 'delete-button';
   orderCard.appendChild(deleteOrderButton);
