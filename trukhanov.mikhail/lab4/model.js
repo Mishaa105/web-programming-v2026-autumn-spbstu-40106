@@ -56,12 +56,12 @@ export class Order {
   }
 }
 
-export function findOrdersByItem(itemName, orders) {
+export function findOrdersByItem(orders, itemName) {
   const foundOrders = [];
 
   for (const order of orders) {
     for (const item of order.items) {
-      if (item.name === item) {
+      if (item.name === itemName) {
         foundOrders.push(order);
         break;
       }
@@ -71,15 +71,12 @@ export function findOrdersByItem(itemName, orders) {
   return foundOrders;
 }
 
-export function findOrdersByStatus(statusName, orders) {
+export function findOrdersByStatus(orders, statusName) {
   const foundOrders = [];
 
   for (const order of orders) {
-    for (const status of order.status) {
-      if (status === statusName) {
-        foundOrders.push(order);
-        break;
-      }
+    if (order.status === statusName) {
+      foundOrders.push(order);
     }
   }
 
