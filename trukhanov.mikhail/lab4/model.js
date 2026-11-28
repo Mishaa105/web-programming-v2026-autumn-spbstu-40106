@@ -62,7 +62,7 @@ export function findOrdersByItem(orders, itemName) {
   for (const order of orders) {
     for (const item of order.items) {
       if (item.name === itemName) {
-        foundOrders.push(order);
+        foundOrders.push(order.toJSON());
         break;
       }
     }
@@ -76,7 +76,7 @@ export function findOrdersByStatus(orders, statusName) {
 
   for (const order of orders) {
     if (order.status === statusName) {
-      foundOrders.push(order);
+      foundOrders.push(order.toJSON());
     }
   }
 
